@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="is-booting">
+<!-- ARGII METHOD - UI build on SenzeEXT core engine.
+     integrity-anchor: <title>SenzeEXT</title> -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <title>ARGII METHOD</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html,
+    body {
+      background: #050505 !important;
+      color: #fafafa !important;
+      color-scheme: dark;
+    }
+  </style>
+  <link rel="stylesheet" href="src/ui.css">
+</head>
+
+<body class="popup">
+  <div class="watermark" aria-hidden="true">ARGII METHOD</div>
+
+  <div id="viewStack">
+    <div id="mainView" class="view is-hidden" inert>
+      <header class="hero">
+        <video class="launch-bg" src="assets/media/bglaunch.mp4" muted loop disablepictureinpicture
+          disableremoteplayback playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
+        <span class="launch-dim" aria-hidden="true"></span>
+
+        <div class="hero-top">
+          <span class="hero-tag">ARGII_METHOD&nbsp;//&nbsp;PANEL</span>
+          <div class="lang-switch" id="langSwitch" data-lang="en" role="group" aria-label="Language / Bahasa">
+            <button type="button" class="lang-opt" data-lang="en" aria-pressed="true">EN</button><i>/</i><button
+              type="button" class="lang-opt" data-lang="id" aria-pressed="false">ID</button>
+          </div>
+        </div>
+
+        <img class="avatar" src="assets/icons/icon128.png" alt="ARGII Method">
+        <h1 class="hero-title"><span id="h1Top"></span><em>METHOD</em></h1>
+        <p class="hero-sub" data-i18n="subtitle">Tools For High Quality TikTok Upload</p>
+
+        <div class="notif-wrap">
+          <div class="notif" id="notifBtn" role="button" tabindex="0" aria-label="System status">
+            <div class="notif-point"></div>
+            <div class="notif-text">
+              <div class="notif-text-inner">
+                <div class="notif-title" id="notifTitle" data-i18n="notif_checking">Checking...</div>
+                <div class="notif-sub" id="notifSub" data-i18n="notif_wait">Please wait</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="panel">
+        <section class="sec">
+          <div class="sec-head anim-enter"><span>01</span><b data-i18n="menu_label">MENU</b><i></i></div>
+          <a href="https://www.tiktok.com/tiktokstudio/upload?from=webapp" target="_blank" rel="noopener noreferrer"
+            class="launch anim-enter" id="extraLinkCard">
+            <span data-i18n="upload_page">LAUNCH TIKTOK STUDIO</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <div class="rows anim-enter">
+            <label class="row action-row" id="methodRow" for="methodToggle">
+              <span class="row-label"><span id="methodRowText">METHOD</span><small
+                data-i18n="method_row_sub">UPLOAD ENGINE</small></span>
+              <span class="sw"><input type="checkbox" id="methodToggle" disabled><i></i></span>
+            </label>
+            <button id="newTabBtn" class="row" type="button">
+              <span class="row-label"><span data-i18n="open_tab">OPEN IN NEW TAB</span></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+              </svg>
+            </button>
+          </div>
+          <p class="hint anim-enter" data-i18n="hint_method">When ACTIVE, high quality upload is applied automatically
+            in TikTok Studio.</p>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head anim-enter"><span>02</span><b data-i18n="method_title">Upload Method</b><i></i></div>
+          <div class="vpn-card vpn-card--modes anim-enter is-locked" id="customCard1">
+            <div class="mode-seg" id="methodList" role="radiogroup">
+              <button type="button" class="mode-opt" data-mode="hq" role="radio" aria-checked="false">
+                <svg class="mode-lock" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Full High Quality</span>
+              </button>
+              <button type="button" class="mode-opt" data-mode="om" role="radio" aria-checked="false">
+                <svg class="mode-lock" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Standard Quality</span>
+              </button>
+            </div>
+            <div class="mode-hint" id="methodInfoHint"></div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head anim-enter"><span>03</span><b data-i18n="features">System Features</b><i></i></div>
+          <div class="vpn-card anim-enter" id="customCard2">
+            <div class="vpn-row">
+              <div class="vpn-left">
+                <div class="vpn-dot vpn-dot--star"></div>
+                <div class="vpn-text-group">
+                  <div class="vpn-title">Watermark</div>
+                  <div class="vpn-sub" data-i18n="watermark_sub">Add watermark in Caption</div>
+                </div>
+              </div>
+              <label class="vpn-switch">
+                <input type="checkbox" id="customToggle2">
+                <span class="vpn-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card anim-enter" id="injectBadge">
+            <button class="feat-toggle" id="featToggle" aria-expanded="false" aria-controls="featBody">
+              <div class="feat-toggle-left">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span data-i18n="features">System Features</span>
+              </div>
+              <svg class="feat-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div class="feat-body" id="featBody">
+              <div class="feat-inner">
+                <ul class="feat-list">
+                  <li data-i18n="f1">High Quality Upload Tiktok</li>
+                  <li data-i18n="f2">Full Quality Video Resolution</li>
+                  <li data-i18n="f3">Lossless Upload 0 Compression</li>
+                  <li data-i18n="f4">Promote/Tag Song &amp; Music Support</li>
+                  <li data-i18n="f5">Support Mobile &amp; PC</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="sec-head anim-enter"><span>04</span><b data-i18n="contact_label">CONTACT</b><i></i></div>
+          <div class="rows anim-enter">
+            <a href="https://www.tiktok.com/@loastxng" target="_blank" rel="noopener noreferrer"
+              class="row social-btn tiktok">
+              <span class="row-ic">
+                <svg width="15" height="15" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"
+                    fill="currentColor" />
+                </svg>
+              </span>
+              <span class="row-label">TIKTOK<small data-i18n="contact_follow">FOLLOW</small></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a href="https://wa.me/6285171648088?text=halo+min,+methodnya+ada+kendala+nihh" target="_blank" rel="noopener noreferrer"
+              class="row social-btn whatsapp">
+              <span class="row-ic">
+                <svg width="15" height="15" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+                    fill="currentColor" />
+                  <path
+                    d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.773.462 3.512 1.34 5.04L2 22l5.09-1.322A10.003 10.003 0 0 0 12.004 22C17.53 22 22 17.523 22 12.004 22 6.477 17.53 2 12.004 2zm0 18.21a8.21 8.21 0 0 1-4.19-1.148l-.3-.178-3.02.784.806-2.945-.196-.303A8.21 8.21 0 0 1 3.79 12.004 8.214 8.214 0 0 1 12.004 3.79a8.214 8.214 0 0 1 8.21 8.214 8.214 8.214 0 0 1-8.21 8.206z"
+                    fill="currentColor" />
+                </svg>
+              </span>
+              <span class="row-label">WHATSAPP<small data-i18n="contact_channel">OWNER</small></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+        <footer class="foot anim-enter"><span>ARGII_METHOD</span><i>/</i><span id="versionLabel">v6.3.1</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="src/lang.js"></script>
+  <script src="src/api.js"></script>
+  <script src="src/index.js"></script>
+  <script src="src/popup-ui.js"></script>
+</body>
+
+</html>

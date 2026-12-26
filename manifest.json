@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "ARGII Method",
+  "version": "6.3.1",
+  "description": "ARGII Method - Tools For High Quality Uploads on TikTok",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://*.tiktok.com/*", "https://fx.senze.my.id/*"],
+  "background": { "service_worker": "src/worker.js" },
+  "content_scripts": [
+    {
+      "js": ["src/hook.js"],
+      "matches": ["https://*.tiktok.com/*"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": ["src/lang.js", "src/api.js", "src/transcode.js", "src/content.js", "src/argii-card.js"],
+      "css": ["src/argii-card.css"],
+      "matches": ["https://*.tiktok.com/*"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "ARGII Method"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": ["https://*.tiktok.com/*"],
+      "resources": ["src/popup.js", "src/index.js", "manifest.json", "index.html", "assets/media/bg.mp4", "SenzeEXT", "Senzeyn Extension"]
+    }
+  ]
+}
