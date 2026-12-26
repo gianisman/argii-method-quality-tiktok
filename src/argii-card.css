@@ -1,0 +1,199 @@
+/* ARGII upload card - monochrome dark panel style (black & white only).
+   Passive visual layer: it never intercepts file events, so the internal
+   upload engine (content.js interceptors / hook.js bypass) stays 100% in control. */
+
+.argii-zone {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 300px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #27272A !important;
+  border-radius: 6px !important;
+  background: #050505 !important;
+}
+
+/* clip-path instead of display:none so TikTok's React tree keeps working */
+.argii-zone>*:not(.argii-overlay):not(input[type="file"]) {
+  clip-path: inset(100%) !important;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.argii-zone.argii-drag {
+  border-color: #fff !important
+}
+
+.argii-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: #050505;
+  background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+}
+
+/* ambient background video (monochrome treatment, same as the popup hero) */
+.argii-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  filter: grayscale(1) contrast(1.06) brightness(.82)
+}
+
+/* readability scrim over the video, darker toward the edges */
+.argii-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(115% 90% at 50% 45%,
+      rgba(5, 5, 5, .2) 0%,
+      rgba(5, 5, 5, .52) 58%,
+      rgba(5, 5, 5, .84) 100%)
+}
+
+.argii-zone.argii-drag .argii-dim {
+  background: radial-gradient(115% 90% at 50% 45%,
+      rgba(5, 5, 5, .42) 0%,
+      rgba(5, 5, 5, .62) 58%,
+      rgba(5, 5, 5, .88) 100%)
+}
+
+.argii-card {
+  position: relative;
+  z-index: 14;
+  width: min(380px, calc(100% - 32px));
+  box-sizing: border-box;
+  padding: 16px 18px;
+  background: #0B0B0C;
+  border: 1px solid #27272A;
+  border-radius: 4px;
+  color: #fafafa;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .6)
+}
+
+.argii-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09)
+}
+
+.argii-head b {
+  font: 800 12px/1 ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 2.4px;
+  color: #fff
+}
+
+.argii-head small {
+  font: 500 8.5px/1 ui-monospace, 'SF Mono', Consolas, monospace;
+  letter-spacing: 1.6px;
+  color: #5A5A62;
+  margin-left: 8px
+}
+
+.argii-state {
+  font: 700 9.5px/1 ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 1.2px;
+  color: #7A7A82;
+  text-transform: uppercase
+}
+
+.argii-state::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 6px;
+  vertical-align: 1px;
+  animation: argii-card-blink 1.6s steps(2, start) infinite
+}
+
+@keyframes argii-card-blink {
+  50% {
+    opacity: .15
+  }
+}
+
+.argii-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px
+}
+
+.argii-chips i {
+  font: 700 9px/1 ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  font-style: normal;
+  letter-spacing: .8px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid #27272A;
+  color: #7A7A82;
+  transition: all .2s
+}
+
+.argii-chips i.on {
+  background: #fff;
+  border-color: #fff;
+  color: #050505
+}
+
+.argii-prompt {
+  margin: 2px 0 12px;
+  text-align: center;
+  color: #A1A1AA;
+  font: 700 10px/1.4 ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 1.6px
+}
+
+.argii-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 0;
+  border: 0;
+  border-radius: 4px;
+  background: #fff !important;
+  color: #050505 !important;
+  box-shadow: 0 6px 18px rgba(255, 255, 255, .12);
+  font: 800 12px/1 ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  cursor: pointer
+}
+
+.argii-btn:active {
+  transform: translateY(1px)
+}
+
+.argii-note {
+  margin: 10px 0 0;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid rgba(255, 255, 255, .4);
+  font: 400 9.5px/1.6 ui-monospace, 'SF Mono', Consolas, monospace;
+  letter-spacing: .4px;
+  color: #7A7A82
+}
+
+.argii-btn.busy {
+  opacity: .55;
+  pointer-events: none
+}
