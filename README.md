@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=soft&color=0:050505,50:27272A,100:050505&height=200&section=header&text=%F0%9F%9A%80%20ARGII%20METHOD&fontSize=54&fontColor=ffffff&desc=Upload%20TikTok%20Kualitas%20Penuh%20%E2%80%94%20Tanpa%20Kompresi%2C%20Tanpa%20Ribet&descSize=17&descColor=A1A1AA&animation=fadeIn" width="100%" alt="ARGII Method"/>
+
 
 # ARGII METHOD
 
@@ -72,7 +72,6 @@
 | 🌐 **Bahasa** | Ganti tampilan Indonesia ↔ English. |
 | 🧠 **Method** | Pilih mode **FULL HIGH QUALITY** atau **STANDARD QUALITY**. |
 | 💧 **Watermark** | Nyalakan/matikan watermark lewat caption. |
-| 📢 **WhatsApp Channel** | Info update & berita terbaru lewat channel resmi. |
 
 ---
 
@@ -108,7 +107,7 @@
 
 <div align="center">
 
-**API & engine oleh [@SenzeEXT](https://whatsapp.com/channel/0029VbCEGksKrWR05ai0XJ1B)** 💙
+**API by [@SenzeEXT]** 💙
 
 *Big thanks to SenzeEXT for providing the API that powers this tool.*
 
