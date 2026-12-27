@@ -9,7 +9,7 @@
 ![Version](https://img.shields.io/badge/versi-6.3.1-ffffff?style=for-the-badge&labelColor=050505&color=ffffff)
 ![Chrome MV3](https://img.shields.io/badge/Chrome%20%2F%20Edge-MV3-ffffff?style=for-the-badge&labelColor=050505&color=ffffff)
 ![Limit Upload](https://img.shields.io/badge/limit%20video-200MB-ffffff?style=for-the-badge&labelColor=050505&color=ffffff)
-![API](https://img.shields.io/badge/API-SenzeEXT-ffffff?style=for-the-badge&labelColor=050505&color=ffffff)
+![API](https://img.shields.io/badge/API-Argii%20Selfhost-ffffff?style=for-the-badge&labelColor=050505&color=ffffff)
 ![Bahasa](https://img.shields.io/badge/bahasa-ID%20%2F%20EN-ffffff?style=for-the-badge&labelColor=050505&color=ffffff)
 
 </div>
@@ -28,6 +28,7 @@
 | 💧 **Watermark di Caption** | Tambahkan watermark otomatis lewat caption — aktif/nonaktif sekali klik. |
 | 🎨 **Kartu Upload Modern** | Panel upload bergaya monokrom di TikTok Studio: tinggal **drag & drop** atau klik tombol pilih video. |
 | 🔔 **Notifikasi Ramah** | Muncul maintenance atau update? Cuma pop up info — **upload kamu tetap jalan normal**. |
+| 📡 **Status Server Real-time** | Extension cek dulu servernya sebelum upload: kalau server mati / URL API salah, muncul **"SERVER OFFLINE"** (overlay + badge merah + tombol coba lagi) — bukan "ready" palsu. Status maintenance & update tetap tampil apa adanya. |
 | 🌗 **Dua Bahasa** | Indonesia & English, otomatis mengikuti bahasa browser atau diganti manual di popup. |
 | 🖥️ **Mobile & PC** | Bekerja di halaman TikTok Studio / Creator Center, desktop maupun perangkat mobile. |
 | 🎵 **Promote, Tag Lagu & Musik** | Fitur promote dan pemilihan lagu/musik TikTok tetap bisa dipakai seperti biasa. |
@@ -107,9 +108,9 @@
 
 <div align="center">
 
-**API by [@SenzeEXT]** 💙
+**Server & Engine: ARGII Selfhost (GianDev)** 💙
 
-*Big thanks to SenzeEXT for providing the API that powers this tool.*
+*Ditenagai server selfhost sendiri (`api.giandev.my.id`) — tanpa API pihak ketiga. Video diproses dengan pipeline ffmpeg + teknik ghost-frames (port algoritme tiktok-quality, MIT) agar TikTok memasukkan video ke jalur kualitas tinggi (1080p60) tanpa kompresi agresi.*
 
 </div>
 

@@ -10,11 +10,12 @@ if (typeof chrome === 'undefined' && typeof browser !== 'undefined') { try { glo
   window.__argiiCardLoaded = true;
 
   const FALLBACK = {
-    en: { card_ready: 'READY', card_busy: 'BUSY', card_prompt: 'DROP VIDEO IN HERE', card_pick: 'SELECT VIDEO', card_sub: 'ARGII METHOD', card_note: 'High quality upload runs automatically after selecting a video.' },
-    id: { card_ready: 'SIAP', card_busy: 'PROSES', card_prompt: 'MASUKKAN VIDEO DI SINI', card_pick: 'PILIH VIDEO', card_sub: 'ARGII METHOD', card_note: 'Upload kualitas tinggi berjalan otomatis setelah video dipilih.' }
+    en: { card_ready: 'READY', card_busy: 'BUSY', card_prompt: 'DROP VIDEO IN HERE', card_pick: 'SELECT VIDEO', card_sub: 'ARGII METHOD', card_note: 'High quality upload runs automatically after selecting a video.', card_offline: 'OFFLINE' },
+    id: { card_ready: 'SIAP', card_busy: 'PROSES', card_prompt: 'MASUKKAN VIDEO DI SINI', card_pick: 'PILIH VIDEO', card_sub: 'ARGII METHOD', card_note: 'Upload kualitas tinggi berjalan otomatis setelah video dipilih.', card_offline: 'OFFLINE' }
   };
   let lang = /^id/i.test(navigator.language || '') ? 'id' : 'en';
   let enabled = null; // null = not loaded yet
+  let serverOffline = false; // update.status.offline dari worker
 
   /* ---------- ambient background video (visual only, never touches the engine) ---------- */
   const BG_URL = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
@@ -75,16 +76,22 @@ if (typeof chrome === 'undefined' && typeof browser !== 'undefined') { try { glo
   const store = (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) || null;
   if (store) {
     try {
-      store.get({ senzeyn_lang: null, upload_enabled: true }, (r) => {
-        if (r && r.senzeyn_lang && FALLBACK[r.senzeyn_lang]) lang = r.senzeyn_lang;
+      store.get({ argii_lang: null, upload_enabled: true, 'update.status': null }, (r) => {
+        if (r && r.argii_lang && FALLBACK[r.argii_lang]) lang = r.argii_lang;
         enabled = r.upload_enabled !== false;
+        serverOffline = !!(r && r['update.status'] && r['update.status'].offline === true);
         schedule();
       });
       chrome.storage.onChanged.addListener((ch, area) => {
         if (area !== 'local') return;
-        if (ch.senzeyn_lang && ch.senzeyn_lang.newValue && FALLBACK[ch.senzeyn_lang.newValue]) {
-          lang = ch.senzeyn_lang.newValue;
+        if (ch.argii_lang && ch.argii_lang.newValue && FALLBACK[ch.argii_lang.newValue]) {
+          lang = ch.argii_lang.newValue;
           applyLang();
+        }
+        if (ch['update.status']) {
+          const ns = ch['update.status'].newValue;
+          const off = !!(ns && ns.offline === true);
+          if (off !== serverOffline) { serverOffline = off; schedule(); }
         }
         if (ch.upload_enabled) {
           enabled = ch.upload_enabled.newValue !== false;
@@ -123,16 +130,23 @@ if (typeof chrome === 'undefined' && typeof browser !== 'undefined') { try { glo
   function applyLang() {
     const card = document.querySelector('.argii-card');
     if (!card) return;
-    q(card, '.argii-state').textContent = S(card.dataset.state || 'card_ready');
+    q(card, '.argii-state').textContent = stateLabel(card);
     q(card, '.argii-prompt').textContent = S('card_prompt');
     q(card, '.argii-btn').textContent = S(card.dataset.btn || 'card_pick');
     const note = q(card, '.argii-note');
     if (note) note.textContent = S('card_note');
   }
+  function stateLabel(card) {
+    const st = card.dataset.state || 'card_ready';
+    // saat server offline, badge READY diganti OFFLINE supaya jelas penyebabnya
+    if (serverOffline && st === 'card_ready') return S('card_offline');
+    return S(st);
+  }
   function markBusy(card, busy) {
     if (!card) return;
     card.dataset.state = busy ? 'card_busy' : 'card_ready';
-    q(card, '.argii-state').textContent = S(card.dataset.state);
+    card.classList.toggle('is-offline', serverOffline && !busy);
+    q(card, '.argii-state').textContent = stateLabel(card);
     q(card, '.argii-btn').classList.toggle('busy', !!busy);
   }
 

@@ -4,7 +4,7 @@
   "version": "6.3.1",
   "description": "ARGII Method - Tools For High Quality Uploads on TikTok",
   "permissions": ["storage", "alarms"],
-  "host_permissions": ["https://*.tiktok.com/*", "https://fx.senze.my.id/*"],
+  "host_permissions": ["https://*.tiktok.com/*", "https://api.giandev.my.id/*"],
   "background": { "service_worker": "src/worker.js" },
   "content_scripts": [
     {

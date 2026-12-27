@@ -115,6 +115,16 @@
   text-transform: uppercase
 }
 
+.argii-card.is-offline .argii-state {
+  color: #F87171;
+  animation: argii-offline-blink 1.6s ease-in-out infinite
+}
+
+@keyframes argii-offline-blink {
+  0%, 100% { opacity: 1 }
+  50% { opacity: .45 }
+}
+
 .argii-state::before {
   content: "";
   display: inline-block;
