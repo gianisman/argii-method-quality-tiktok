@@ -11,13 +11,15 @@
       "js": ["src/hook.js"],
       "matches": ["https://*.tiktok.com/*"],
       "run_at": "document_start",
-      "world": "MAIN"
+      "world": "MAIN",
+      "all_frames": true
     },
     {
       "js": ["src/lang.js", "src/api.js", "src/transcode.js", "src/content.js", "src/argii-card.js"],
       "css": ["src/argii-card.css"],
       "matches": ["https://*.tiktok.com/*"],
-      "run_at": "document_start"
+      "run_at": "document_start",
+      "all_frames": true
     }
   ],
   "icons": {
